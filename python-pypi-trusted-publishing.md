@@ -1,4 +1,4 @@
-# 🚀 PyPI Trusted Publishing
+# 📦 PyPI Trusted Publishing Scheme
 
 Publish Python packages to PyPI automatically via GitHub Actions — without API tokens or GitHub Secrets.
 
@@ -47,7 +47,7 @@ GitHub Actions builds and publishes the package automatically.
 ## 📄 publish.yml
 
 ```yaml
-name: Publish to PyPI
+name: 📦 Publish to PyPI
 
 on:
   push:
