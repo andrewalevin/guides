@@ -1,4 +1,4 @@
-# 📦 PyPI Trusted Publishing Scheme
+# 📦 PyPI Trusted Publishing
 
 Publish Python packages to PyPI automatically via GitHub Actions — without API tokens or GitHub Secrets.
 
@@ -42,6 +42,8 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
+⚠️ The Git tag must match the package version.
+
 GitHub Actions builds and publishes the package automatically.
 
 ## 📄 publish.yml
@@ -57,6 +59,10 @@ on:
 permissions:
   contents: read
 
+concurrency:
+  group: pypi-publish-${{ github.ref }}
+  cancel-in-progress: false
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -66,7 +72,7 @@ jobs:
 
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.14"
+          python-version: "3.x"
 
       - name: Build package
         run: |
