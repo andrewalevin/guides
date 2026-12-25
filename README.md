@@ -1,9 +1,9 @@
 # Guides
 
-Technical guides, documentation, and reusable workflows.
+Technical guides and reusable workflows.
 
 ## Table of Contents
 
-- [Python](#python)
-  - [PyPI](#pypi)
+- **Python**
+  - **PyPI**
     - [Trusted Publishing](python-pypi-trusted-publishing.md)
