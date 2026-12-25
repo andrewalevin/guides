@@ -1,53 +1,35 @@
-# PyPI Trusted Publishing
+# 🚀 PyPI Trusted Publishing
 
-## Purpose
+Publish Python packages to PyPI automatically via GitHub Actions — without API tokens or GitHub Secrets.
 
-Publish Python packages to PyPI automatically using GitHub Actions and Trusted Publishing (OIDC). No PyPI API tokens or GitHub Secrets are required.
+## ⚙️ Setup
 
-## 1. Configure PyPI Trusted Publisher
+### 1. PyPI Trusted Publisher
 
-Open the project's PyPI settings:
-
-https://pypi.org/manage/projects/
-
-Select the project → **Manage → Publishing → Add a new publisher**.
-
-Configure:
+Open [PyPI Publishing Settings](https://pypi.org/manage/projects/) → Project → **Manage → Publishing → Add a new publisher**.
 
 | Field | Value |
 |---|---|
 | Owner | `andrewalevin` |
-| Repository name | `<repository>` |
-| Workflow name | `publish.yml` |
-| Environment name | `pypi` |
+| Repository | `<repository>` |
+| Workflow | `publish.yml` |
+| Environment | `pypi` |
 
-**Important:** Each PyPI project must have its own matching repository configuration.
+⚠️ Each PyPI project requires its own publisher.
 
-## 2. Configure GitHub Environment
+### 2. GitHub Environment
 
-In the GitHub repository:
+GitHub Repository → **Settings → Environments → New environment**
 
-Settings → Environments → New environment
+Create: `pypi`
 
-Create an environment named:
+### 3. GitHub Actions
 
-`pypi`
+Create `.github/workflows/publish.yml` using the [PyPI publishing workflow](https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/).
 
-## 3. Add publishing workflow
+## 📤 Release
 
-Create `.github/workflows/publish.yml`.
-
-The workflow should:
-- Trigger on version tags (`v*`).
-- Build the package using `python -m build`.
-- Validate distributions using `twine check`.
-- Publish using `pypa/gh-action-pypi-publish@release/v1`.
-- Use `environment: pypi`.
-- Grant `id-token: write` to the publishing job.
-
-## 4. Release a new version
-
-Update the version in `pyproject.toml`.
+Update the version in `pyproject.toml`, then:
 
 ```bash
 git add .
@@ -58,22 +40,9 @@ git tag v0.1.0
 git push origin v0.1.0
 ```
 
-GitHub Actions will automatically build and publish the package.
+GitHub Actions builds and publishes the package automatically.
 
-## Troubleshooting
+## 📚 References
 
-`invalid-publisher` usually means the Trusted Publisher configuration does not match the GitHub OIDC claims.
-
-Check:
-- Repository owner
-- Repository name
-- Workflow filename
-- GitHub Environment name
-
-The values must match exactly.
-
-## References
-
-- https://docs.pypi.org/trusted-publishers/
-- https://docs.pypi.org/trusted-publishers/adding-a-publisher/
-- https://packaging.python.org/en/latest/guides/publishing-package-distribution-releases-using-github-actions-ci-cd-workflows/
+- [PyPI Trusted Publishers](https://docs.pypi.org/trusted-publishers/)
+- [Adding a Publisher](https://docs.pypi.org/trusted-publishers/adding-a-publisher/)
