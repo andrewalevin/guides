@@ -25,7 +25,7 @@ Create: `pypi`
 
 ### 3. Add Workflow
 
-Create `.github/workflows/publish.yml` using the template below.
+Create `.github/workflows/release-pypi.yml` using the template below.
 
 Replace `<package>` with the PyPI package name.
 
@@ -46,7 +46,7 @@ git push origin v0.1.0
 
 GitHub Actions builds and publishes the package automatically.
 
-## 📄 publish.yml
+## 📄 release-pypi.yml
 
 ```yaml
 name: 📦 Publish to PyPI
