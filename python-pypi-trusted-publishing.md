@@ -12,8 +12,7 @@ Open [PyPI Publishing Settings](https://pypi.org/manage/projects/) → Project �
 |---|---|
 | Owner | `andrewalevin` |
 | Repository | `<repository>` |
-| Workflow | `publish.yml` |
-| Environment | `pypi` |
+| Workflow | `release-pypi.yml` |
 
 ⚠️ Each PyPI project requires its own publisher.
 
